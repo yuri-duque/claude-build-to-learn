@@ -1,0 +1,46 @@
+// keybindings.json — Atalhos de teclado customizados
+//
+// USE-CASES:
+//
+// 1. ATALHO PARA SKILLS FREQUENTES — invocar /review-pr, /deploy com uma tecla
+//    Ex: ctrl+r para abrir o review de PR automaticamente
+//
+// 2. LIMPAR CONTEXTO RAPIDAMENTE — quando a sessão ficou muito longa
+//    Ex: ctrl+shift+c para limpar histórico sem digitar /clear
+//
+// 3. ALTERNAR MODO DE PERMISSÃO — mudar entre auto-approve e manual
+//    Ex: ctrl+p para alternar permissões sem abrir o menu
+//
+// 4. ATALHOS DE NAVEGAÇÃO — acelerar o fluxo de trabalho no terminal
+//    Ex: ctrl+n para nova sessão, ctrl+h para ver histórico
+
+{
+  "global": {
+    // Limpa histórico da sessão atual
+    // Útil quando o contexto ficou muito grande e lento
+    "ctrl+shift+c": "clearHistory",
+
+    // Alterna modo de permissão (manual <-> auto-approve)
+    // Útil ao fazer tarefas repetitivas onde você já confia nas ações
+    "ctrl+shift+p": "togglePermissionMode",
+
+    // Abre nova sessão
+    "ctrl+shift+n": "newSession"
+  },
+
+  "repl": {
+    // Limpa apenas a tela (não o histórico)
+    "ctrl+l": "clearScreen",
+
+    // Navega pelo histórico de prompts anteriores
+    "ctrl+up": "previousPrompt",
+    "ctrl+down": "nextPrompt",
+
+    // Cancela a resposta atual do Claude
+    "ctrl+c": "cancelResponse",
+
+    // Abre o editor de texto para prompts longos
+    // Útil para redigir instruções complexas
+    "ctrl+e": "openEditor"
+  }
+}

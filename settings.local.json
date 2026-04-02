@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(yarn build)",
+      "Bash(npm run build --workspace=flow-platform-portal)"
+    ]
+  }
+}

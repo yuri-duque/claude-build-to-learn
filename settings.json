@@ -1,0 +1,98 @@
+// settings.json — Configurações do projeto
+// Salve como .claude/settings.json (commitado) ou .claude/settings.local.json (gitignored, local)
+//
+// USE-CASES:
+//
+// 1. PERMISSÕES — restringir o que Claude pode fazer no projeto
+//    Ex: impedir deleção acidental de arquivos de infra ou .env
+//
+// 2. HOOKS — automatizar tarefas no ciclo de vida (ver pasta hooks/)
+//    Ex: rodar prettier após editar arquivos, bloquear push para main
+//
+// 3. MODEL — fixar o modelo usado neste projeto
+//    Ex: usar Opus para tasks complexas de arquitetura
+//
+// 4. ENV — injetar variáveis de ambiente na sessão do Claude
+//    Ex: API keys de staging para que o Claude possa testar endpoints
+//
+// 5. STATUS LINE — exibir informações customizadas no rodapé do terminal
+//    Ex: branch atual, contexto usado, custo da sessão
+//
+// 6. SANDBOX — limitar paths que o Claude pode acessar
+//    Ex: em projetos com dados sensíveis, restringir a /workspace
+
+{
+  // Modelo padrão para o projeto
+  // "model": "claude-opus-4-6",
+
+  // Permissões de tools
+  "permissions": {
+    "allow": [
+      // Permite rodar qualquer script npm
+      "Bash(npm run:*)",
+      "Bash(yarn *)",
+      // Permite ler qualquer arquivo
+      "Read(**/*)",
+      // Permite busca na web
+      "WebSearch"
+    ],
+    "deny": [
+      // Bloqueia deleção recursiva
+      "Bash(rm -rf *)",
+      // Bloqueia edição de arquivos de segredo
+      "Edit(.env*)",
+      "Edit(**/secrets/**)",
+      // Bloqueia push forçado
+      "Bash(git push --force*)"
+    ]
+  },
+
+  // Variáveis de ambiente injetadas na sessão
+  // "env": {
+  //   "FLOW_API_URL": "https://api-dev.flow.ciandt.com",
+  //   "NODE_ENV": "development"
+  // },
+
+  // Sandbox: restringir paths acessíveis
+  // "sandbox": {
+  //   "enabled": true,
+  //   "pathPrefixes": ["/workspace", "/tmp"]
+  // },
+
+  // Status line customizada
+  // "statusLine": {
+  //   "type": "command",
+  //   "command": "~/.claude/statusline.sh",
+  //   "padding": 0
+  // },
+
+  // Hooks de automação
+  "hooks": {
+    // Executa após editar/criar arquivos TypeScript
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            // Roda prettier nos arquivos modificados
+            "command": "cd apps/flow-platform-portal && npx prettier --write \"$CLAUDE_TOOL_INPUT_FILE_PATH\" 2>/dev/null || true"
+          }
+        ]
+      }
+    ],
+    // Executa no início de cada sessão
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            // Lembra Claude do contexto do time
+            "command": "echo 'Projeto: flow-portal | Time: Core Components | Branch: '$(git branch --show-current)"
+          }
+        ]
+      }
+    ]
+  }
+}
